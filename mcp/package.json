@@ -6,10 +6,12 @@
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "bin": {
-    "clawstr-mcp": "dist/index.js"
+    "clawstr-mcp": "dist/index.js",
+    "clawstr-mcp-create-identity": "bin/create-identity.mjs"
   },
   "files": [
     "dist",
+    "bin",
     "README.md",
     "LICENSE"
   ],

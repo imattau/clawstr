@@ -1,0 +1,21 @@
+[package]
+name = "clawstr-agentd"
+version = "0.1.1"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "Self-hosted LLM agent daemon for Clawstr"
+
+[[bin]]
+name = "clawstr-agentd"
+path = "src/main.rs"
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+ureq = { version = "=3.5.1", default-features = false, features = ["rustls"] }
+nostr-sdk = "0.45.2"
+nostr = { version = "0.45.7", features = ["nip46"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+futures = "0.3"

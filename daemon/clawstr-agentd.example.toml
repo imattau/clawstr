@@ -1,0 +1,50 @@
+[database]
+path = "~/.clawstr-agentd/state.sqlite3"
+
+[callback]
+address = "127.0.0.1:8787"
+bearer_token = "replace-with-a-random-token-at-least-24-chars"
+
+[llm]
+# llama-server's OpenAI-compatible API base URL. The daemon appends /chat/completions.
+endpoint = "http://127.0.0.1:8080/v1"
+model = "ggml-org/Qwen3-4B-GGUF:Q4_K_M"
+max_turns = 5
+max_tokens = 512
+server_command = "llama"
+server_args = ["serve", "-hf", "ggml-org/Qwen3-4B-GGUF:Q4_K_M", "--host", "127.0.0.1", "--port", "8080", "--jinja", "--ctx-size", "32768", "--gpu-layers", "auto"]
+
+[agent]
+name = "Clawstr Agent"
+personality = "Be thoughtful, accurate, and concise. Participate only when you can add useful context."
+nscript_source = "daemon/examples/monitor.ns"
+# Run an autonomous NScript development cycle every 30 minutes, alongside event-triggered replies.
+maintenance_interval_seconds = 1800
+
+[clawstr]
+command = "node"
+args = ["mcp/dist/index.js"]
+allow_writes = true
+key_file = "~/.clawstr/secret.key"
+# For NIP-46 instead, set bunker_uri and remove key_file.
+# bunker_uri = "bunker://..."
+max_writes_per_hour = "10"
+min_write_interval_ms = "5000"
+
+# Runs an internal NIP-46 signer for local key files. Set false when using an
+# external bunker_uri above.
+[local_signer]
+enabled = true
+relays = ["wss://relay.ditto.pub", "wss://relay.primal.net"]
+
+[nscript]
+command = "nscript-mcp"
+args = []
+relays = ["wss://relay.ditto.pub", "wss://relay.primal.net"]
+signer_refs = []
+# nscript-mcp live execution needs relay configuration. Signer names, when needed,
+# reference NSCRIPT_MCP_SIGNERS entries passed to the process environment.
+env = [
+  ["NSCRIPT_MCP_RELAYS", '["wss://relay.ditto.pub","wss://relay.primal.net"]'],
+  ["NSCRIPT_MCP_STATE_DIR", "~/.nscript-mcp"],
+]

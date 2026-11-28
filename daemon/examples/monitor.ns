@@ -1,0 +1,15 @@
+// Forward matching Clawstr community events to clawstr-agentd. The authenticated
+// callback is delivered by nscript deploy after a matching handler completes.
+use nip22
+
+relayset public = configured
+
+permissions {
+    read Comment from public
+    relay public
+    log
+}
+
+on Comment where tags.I contains "https://clawstr.com/c/programming" {
+    print("matched Clawstr community event " + event.id)
+}
